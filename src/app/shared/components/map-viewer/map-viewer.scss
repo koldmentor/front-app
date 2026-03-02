@@ -1,0 +1,67 @@
+@use 'styles/variables' as *;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.map-wrapper {
+  width: 100%;
+  border-radius: $radius-2xl;
+  overflow: hidden;
+  border: 1px solid rgba($accent, 0.15);
+  box-shadow: $shadow-sm, 0 0 0 1px rgba($accent, 0.05);
+  position: relative;
+}
+
+.map-container {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  position: relative;
+
+  // No filter — show tiles with original colors
+  ::ng-deep .leaflet-tile-pane {
+    filter: none;
+  }
+
+  // Keep markers and overlays unfiltered
+  ::ng-deep .leaflet-marker-pane,
+  ::ng-deep .leaflet-overlay-pane,
+  ::ng-deep .leaflet-popup-pane,
+  ::ng-deep .leaflet-control-container {
+    filter: none;
+  }
+
+  // Animated flowing route line
+  ::ng-deep .route-flow {
+    animation: route-dash 1.5s linear infinite;
+  }
+
+  // Smooth conductor marker movement
+  ::ng-deep .leaflet-marker-icon.conductor-marker {
+    transition: transform 1s ease-in-out !important;
+  }
+
+  // Pulse ring on destino marker
+  ::ng-deep .destino-pulse {
+    animation: destino-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+@keyframes route-dash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes destino-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  75%, 100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,82 @@
+@use 'styles/variables' as *;
+
+.sla-monitor {
+  h3 {
+    font-size: $font-size-base;
+    font-weight: 700;
+    color: $gray-800;
+    margin-bottom: $spacing-3;
+    letter-spacing: -0.01em;
+  }
+}
+
+.no-alerts {
+  text-align: center;
+  padding: $spacing-5;
+  color: $success-dark;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  background: $success-light;
+  border-radius: $radius-xl;
+  border: 1px solid rgba($success, 0.15);
+}
+
+.alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+}
+
+.alert-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  padding: $spacing-3 $spacing-4;
+  background: $danger-light;
+  border-radius: $radius-xl;
+  border-left: 4px solid $danger;
+  transition: all 0.2s ease;
+  animation: fadeIn 0.3s ease-out;
+
+  &:hover {
+    box-shadow: $shadow-danger;
+  }
+}
+
+.alert-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: $danger;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: $font-size-sm;
+  flex-shrink: 0;
+  box-shadow: $shadow-danger;
+}
+
+.alert-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.alert-pedido {
+  font-size: $font-size-sm;
+  font-weight: 700;
+  color: $danger-dark;
+}
+
+.alert-client {
+  font-size: $font-size-xs;
+  color: $gray-700;
+  font-weight: 500;
+}
+
+.alert-delay {
+  font-size: $font-size-xs;
+  color: $gray-500;
+}

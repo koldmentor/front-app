@@ -1,0 +1,128 @@
+@use 'styles/variables' as *;
+
+.route-content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.route-header {
+  .route-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-5;
+
+    h1 {
+      font-size: $font-size-xl;
+      font-weight: 800;
+      color: $gray-900;
+      letter-spacing: -0.02em;
+    }
+
+    .route-date {
+      font-size: $font-size-xs;
+      color: $gray-400;
+      background: $gray-100;
+      padding: $spacing-1 $spacing-3;
+      border-radius: $radius-full;
+      font-weight: 500;
+    }
+  }
+}
+
+.route-stats {
+  display: flex;
+  gap: $spacing-3;
+  margin-bottom: $spacing-5;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding: $spacing-3;
+  background: $gray-50;
+  border-radius: $radius-xl;
+}
+
+.stat-value {
+  font-size: $font-size-2xl;
+  font-weight: 800;
+  color: $primary;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-size: $font-size-xs;
+  color: $gray-500;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.progress-bar {
+  height: 8px;
+  background: $gray-100;
+  border-radius: $radius-full;
+  overflow: hidden;
+  margin-bottom: $spacing-5;
+}
+
+.progress-fill {
+  height: 100%;
+  background: $gradient-success;
+  border-radius: $radius-full;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    animation: shimmer 2s infinite;
+  }
+}
+
+.start-btn {
+  width: 100%;
+}
+
+.route-active-badge {
+  text-align: center;
+  padding: $spacing-3 $spacing-4;
+  background: $gradient-success;
+  color: white;
+  border-radius: $radius-xl;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  box-shadow: $shadow-success;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+}
+
+.stops-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}

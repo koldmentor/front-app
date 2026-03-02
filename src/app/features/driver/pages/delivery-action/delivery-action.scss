@@ -1,0 +1,83 @@
+@use 'styles/variables' as *;
+
+.delivery-content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  color: $primary;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: $spacing-3;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-1;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $primary-dark;
+  }
+}
+
+h2 {
+  font-size: $font-size-xl;
+  font-weight: 800;
+  color: $gray-900;
+  margin-bottom: $spacing-3;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: $font-size-base;
+  font-weight: 700;
+  color: $gray-800;
+  margin-bottom: $spacing-3;
+}
+
+.parada-info {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+
+  .name {
+    font-size: $font-size-base;
+    font-weight: 700;
+    color: $gray-800;
+  }
+
+  .address {
+    font-size: $font-size-sm;
+    color: $gray-500;
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+
+    &::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: $primary;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+  }
+
+  .time {
+    font-size: $font-size-xs;
+    color: $gray-400;
+    font-weight: 500;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  margin-top: $spacing-4;
+}

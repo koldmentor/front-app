@@ -1,0 +1,13 @@
+<div class="eta-container">
+  @if (hasEta()) {
+    <div class="eta-card">
+      <span class="eta-label">Llegada estimada</span>
+      <span class="eta-time">{{ horaDesde() | date: 'h:mm a' }} - {{ horaHasta() | date: 'h:mm a' }}</span>
+    </div>
+  } @else {
+    <div class="eta-card eta-pending">
+      <span class="eta-label">ETA</span>
+      <span class="eta-time">Calculando...</span>
+    </div>
+  }
+</div>

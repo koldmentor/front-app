@@ -1,0 +1,208 @@
+@use 'styles/variables' as *;
+
+.tracking-content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.pedido-info {
+  .pedido-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-3;
+
+    h2 {
+      font-size: $font-size-xl;
+      font-weight: 800;
+      color: $gray-900;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  .pedido-direccion {
+    font-size: $font-size-sm;
+    color: $gray-600;
+    margin-bottom: $spacing-1;
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: $primary;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+  }
+
+  .pedido-fecha {
+    font-size: $font-size-xs;
+    color: $gray-400;
+    padding-left: 14px;
+  }
+}
+
+.estado-badge {
+  padding: $spacing-1 $spacing-3;
+  border-radius: $radius-full;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+
+  &[data-estado='pendiente'] {
+    background: $gray-100;
+    color: $gray-600;
+  }
+
+  &[data-estado='en_bodega'] {
+    background: $warning-light;
+    color: $warning-dark;
+  }
+
+  &[data-estado='en_transito'] {
+    background: $primary-light;
+    color: $primary-dark;
+    animation: pulse 2s infinite;
+  }
+
+  &[data-estado='entregado'] {
+    background: $success-light;
+    color: $success-dark;
+  }
+
+  &[data-estado='novedad'] {
+    background: $danger-light;
+    color: $danger-dark;
+  }
+}
+
+.map-section {
+  h3 {
+    font-size: $font-size-base;
+    font-weight: 700;
+    color: $gray-800;
+    margin-bottom: $spacing-2;
+  }
+
+  .conductor-info {
+    font-size: $font-size-sm;
+    color: $gray-500;
+    margin-bottom: $spacing-3;
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+
+    &::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: $secondary;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+  }
+}
+
+h3 {
+  font-size: $font-size-base;
+  font-weight: 700;
+  color: $gray-800;
+  margin-bottom: $spacing-3;
+  letter-spacing: -0.01em;
+}
+
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-1;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  padding: $spacing-3;
+  border-radius: $radius-lg;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: $gray-50;
+  }
+
+  &:not(:last-child) {
+    border-bottom: 1px solid $gray-100;
+  }
+}
+
+.item-desc {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $gray-700;
+  font-weight: 500;
+}
+
+.item-qty {
+  font-size: $font-size-xs;
+  color: $primary;
+  font-weight: 600;
+  background: $primary-light;
+  padding: 2px $spacing-2;
+  border-radius: $radius-full;
+}
+
+.item-weight {
+  font-size: $font-size-xs;
+  color: $gray-400;
+  font-weight: 500;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  padding-left: $spacing-4;
+  border-left: 2px solid $primary-light;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-3;
+  position: relative;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: $gradient-primary;
+  position: absolute;
+  left: calc(-#{$spacing-4} - 7px);
+  top: 3px;
+  box-shadow: 0 0 0 3px rgba($primary, 0.15);
+}
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-1;
+}
+
+.timeline-time {
+  font-size: $font-size-xs;
+  color: $gray-400;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.timeline-text {
+  font-size: $font-size-sm;
+  color: $gray-700;
+}

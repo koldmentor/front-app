@@ -1,0 +1,81 @@
+<div class="page-container">
+  @if (trackingService.isLoading()) {
+    <app-loading-spinner />
+  } @else if (trackingService.error()) {
+    <div class="card">
+      <div class="alert alert-error">{{ trackingService.error() }}</div>
+    </div>
+  } @else if (trackingService.pedido(); as pedido) {
+    <div class="tracking-content animate-fade-in">
+      <!-- Info del pedido -->
+      <div class="card pedido-info">
+        <div class="pedido-header">
+          <h2>Pedido #{{ pedido.id_pedido }}</h2>
+          <span class="estado-badge" [attr.data-estado]="pedido.estado_actual">
+            {{ trackingService.estadoLabel() }}
+          </span>
+        </div>
+        <p class="pedido-direccion">{{ pedido.cliente_direccion }}</p>
+        <p class="pedido-fecha">Creado: {{ pedido.fecha_creacion | date: 'dd/MM/yyyy h:mm a' }}</p>
+      </div>
+
+      <!-- Barra de estado -->
+      <div class="card">
+        <app-delivery-status-bar [estado]="pedido.estado_actual" />
+      </div>
+
+      <!-- ETA -->
+      @if (pedido.estado_actual === 'en_transito') {
+        <app-eta-display [horaDesde]="trackingService.etaDesde()" [horaHasta]="trackingService.etaHasta()" />
+      }
+
+      <!-- Mapa -->
+      @if (pedido.estado_actual === 'en_transito') {
+        <div class="card map-section">
+          <h3>Ubicacion del repartidor</h3>
+          @if (pedido.conductor_nombre) {
+            <p class="conductor-info">Conductor: {{ pedido.conductor_nombre }}</p>
+          }
+          <app-map-viewer
+            [conductorPosition]="trackingService.conductorPosition()"
+            [destinoLat]="pedido.cliente_latitud ?? 0"
+            [destinoLng]="pedido.cliente_longitud ?? 0"
+            height="450px"
+          />
+        </div>
+      }
+
+      <!-- Items del pedido -->
+      <div class="card">
+        <h3>Detalle del pedido</h3>
+        <div class="items-list">
+          @for (item of pedido.items; track item.id_item) {
+            <div class="item-row">
+              <span class="item-desc">{{ item.descripcion }}</span>
+              <span class="item-qty">x{{ item.cantidad }}</span>
+              <span class="item-weight">{{ item.peso }} kg</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Historial de seguimiento -->
+      @if (pedido.seguimientos.length > 0) {
+        <div class="card">
+          <h3>Historial</h3>
+          <div class="timeline">
+            @for (seg of pedido.seguimientos; track seg.id_seguimiento) {
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <span class="timeline-time">{{ seg.fecha_hora | date: 'h:mm a' }}</span>
+                  <span class="timeline-text">{{ seg.comentario }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

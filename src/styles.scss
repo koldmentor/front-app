@@ -1,1 +1,289 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'styles/reset';
+@use 'styles/variables' as *;
+@use 'styles/animations';
+
+body {
+  font-family: $font-family;
+  background-color: $gray-50;
+  color: $gray-800;
+  letter-spacing: -0.01em;
+}
+
+.container {
+  width: 100%;
+  max-width: $breakpoint-lg;
+  margin: 0 auto;
+  padding: 0 $spacing-4;
+}
+
+// --- Botones ---
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+  padding: 14px $spacing-6;
+  background: $gradient-primary;
+  color: white;
+  border: none;
+  border-radius: $radius-xl;
+  font-size: $font-size-base;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  width: 100%;
+  box-shadow: $shadow-primary;
+  letter-spacing: 0.01em;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba($primary, 0.35);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+.btn-success {
+  @extend .btn-primary;
+  background: $gradient-success;
+  box-shadow: $shadow-success;
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 6px 20px rgba($secondary, 0.35);
+  }
+}
+
+.btn-danger {
+  @extend .btn-primary;
+  background: linear-gradient(135deg, $danger 0%, #f87171 100%);
+  box-shadow: $shadow-danger;
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 6px 20px rgba($danger, 0.35);
+  }
+}
+
+.btn-outline {
+  @extend .btn-primary;
+  background: transparent;
+  color: $primary;
+  border: 2px solid $primary;
+  box-shadow: none;
+
+  &:hover:not(:disabled) {
+    background: $primary-lighter;
+    box-shadow: none;
+    transform: translateY(0);
+  }
+}
+
+// --- Formularios ---
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+  margin-bottom: $spacing-5;
+
+  label {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $gray-700;
+    letter-spacing: 0.01em;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 14px $spacing-4;
+    border: 2px solid $gray-200;
+    border-radius: $radius-xl;
+    font-size: $font-size-base;
+    background: white;
+    transition: all 0.25s ease;
+    color: $gray-800;
+
+    &::placeholder {
+      color: $gray-400;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 4px rgba($primary, 0.1);
+    }
+
+    &.ng-invalid.ng-touched {
+      border-color: $danger;
+      box-shadow: 0 0 0 4px rgba($danger, 0.08);
+    }
+  }
+
+  .error-message {
+    font-size: $font-size-xs;
+    color: $danger;
+    font-weight: 500;
+  }
+}
+
+// --- Cards ---
+.card {
+  background: white;
+  border-radius: $radius-2xl;
+  box-shadow: $shadow-lg;
+  padding: $spacing-6;
+  border: 1px solid rgba($gray-200, 0.6);
+  transition: box-shadow 0.25s ease;
+}
+
+// --- Contenedor de pagina ---
+.page-container {
+  padding: $spacing-5;
+  max-width: $breakpoint-sm;
+  margin: 0 auto;
+  animation: fadeIn 0.4s ease-out;
+}
+
+// --- Alertas ---
+.alert {
+  padding: $spacing-3 $spacing-4;
+  border-radius: $radius-xl;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  border: 1px solid transparent;
+
+  &.alert-error {
+    background-color: $danger-light;
+    color: $danger-dark;
+    border-color: rgba($danger, 0.15);
+  }
+
+  &.alert-success {
+    background-color: $success-light;
+    color: $success-dark;
+    border-color: rgba($success, 0.15);
+  }
+
+  &.alert-warning {
+    background-color: $warning-light;
+    color: $warning-dark;
+    border-color: rgba($warning, 0.15);
+  }
+}
+
+// --- Scrollbar personalizada ---
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $gray-300;
+  border-radius: 3px;
+
+  &:hover {
+    background: $gray-400;
+  }
+}
+
+// --- Seleccion de texto ---
+::selection {
+  background: rgba($primary, 0.15);
+  color: $primary-darker;
+}
+
+// --- Leaflet map fixes ---
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1;
+  font-family: $font-family;
+}
+
+.leaflet-tile-pane {
+  // Cool blue tint — modern delivery app look
+  filter: saturate(0.9) hue-rotate(10deg) brightness(1.03);
+}
+
+.leaflet-tile {
+  image-rendering: auto;
+}
+
+// Prevent Angular styles from breaking tile layout
+.leaflet-tile-container img {
+  display: block;
+  width: 256px;
+  height: 256px;
+}
+
+.leaflet-control-zoom a {
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  font-size: 16px !important;
+  border-radius: $radius-lg !important;
+  background: white !important;
+  color: $gray-700 !important;
+  box-shadow: $shadow-sm !important;
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  border-radius: $radius-lg !important;
+  overflow: hidden;
+  box-shadow: $shadow-md !important;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(white, 0.8) !important;
+  border-radius: $radius-sm 0 0 0 !important;
+  padding: 2px 6px !important;
+}
+
+// Conductor pulse animation
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+// Override divIcon default styles
+.leaflet-div-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+// Popup modern style
+.leaflet-popup-content-wrapper {
+  border-radius: $radius-xl !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12) !important;
+  padding: 0 !important;
+  font-family: $font-family !important;
+}
+
+.leaflet-popup-content {
+  margin: 10px 14px !important;
+  font-size: $font-size-sm !important;
+  font-weight: 500 !important;
+  color: $gray-700 !important;
+}
+
+.leaflet-popup-tip {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12) !important;
+}

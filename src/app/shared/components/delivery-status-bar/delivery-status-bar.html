@@ -1,0 +1,28 @@
+<div class="status-bar" [class.novedad]="isNovedad()">
+  @for (step of stepStates(); track step.key; let i = $index) {
+    <div class="step"
+         [class.active]="step.active"
+         [class.current]="step.current"
+         [class.skipped]="step.skipped"
+         [class.novedad-step]="step.key === 'novedad'">
+      <div class="step-circle">
+        @if (step.active && !step.current && !step.skipped) {
+          <span class="check">&#10003;</span>
+        } @else if (step.key === 'novedad' && step.current) {
+          <span class="check">&#10007;</span>
+        } @else if (step.skipped) {
+          <span class="check skip-mark">&mdash;</span>
+        } @else {
+          <span>{{ i + 1 }}</span>
+        }
+      </div>
+      <span class="step-label">{{ step.label }}</span>
+    </div>
+    @if (i < stepStates().length - 1) {
+      <div class="step-line"
+           [class.active]="step.lineActive"
+           [class.novedad-line]="isNovedad() && i >= 1">
+      </div>
+    }
+  }
+</div>

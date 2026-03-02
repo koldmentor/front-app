@@ -1,0 +1,126 @@
+@use 'styles/variables' as *;
+
+.stop-card {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  padding: $spacing-3 $spacing-4;
+  background: white;
+  border-radius: $radius-2xl;
+  border: 1px solid rgba($gray-200, 0.6);
+  box-shadow: $shadow-sm;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.pending {
+    cursor: pointer;
+
+    &:hover {
+      border-color: $primary;
+      box-shadow: $shadow-md;
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  &.completed {
+    opacity: 0.75;
+    background: $success-light;
+    border-color: rgba($success, 0.2);
+  }
+
+  &.novelty {
+    opacity: 0.75;
+    background: $danger-light;
+    border-color: rgba($danger, 0.2);
+  }
+}
+
+.stop-order {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $gray-100;
+  color: $gray-500;
+  font-weight: 700;
+  font-size: $font-size-sm;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+
+  .pending & {
+    background: $gradient-primary;
+    color: white;
+    box-shadow: $shadow-primary;
+  }
+
+  .completed & {
+    background: $success;
+    color: white;
+  }
+
+  .novelty & {
+    background: $danger;
+    color: white;
+  }
+}
+
+.stop-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stop-name {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $gray-800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stop-address {
+  font-size: $font-size-xs;
+  color: $gray-500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stop-time {
+  font-size: $font-size-xs;
+  color: $gray-400;
+  font-weight: 500;
+}
+
+.badge {
+  padding: 3px $spacing-2;
+  border-radius: $radius-full;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+
+.badge-success {
+  background: $success-light;
+  color: $success-dark;
+}
+
+.badge-danger {
+  background: $danger-light;
+  color: $danger-dark;
+}
+
+.badge-pending {
+  background: $primary-light;
+  color: $primary-dark;
+}

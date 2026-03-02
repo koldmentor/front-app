@@ -1,0 +1,50 @@
+<div class="panel-container">
+  @if (adminService.isLoading()) {
+    <app-loading-spinner />
+  } @else {
+    <div class="panel-content animate-fade-in">
+      <h1>Panel de Control</h1>
+
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-value">{{ adminService.totalPedidos() }}</span>
+          <span class="kpi-label">Total Pedidos</span>
+        </div>
+        <div class="kpi-card kpi-transito">
+          <span class="kpi-value">{{ adminService.pedidosEnTransito() }}</span>
+          <span class="kpi-label">En Transito</span>
+        </div>
+        <div class="kpi-card kpi-entregados">
+          <span class="kpi-value">{{ adminService.pedidosEntregados() }}</span>
+          <span class="kpi-label">Entregados</span>
+        </div>
+        <div class="kpi-card kpi-alertas" [class.has-alerts]="adminService.tieneAlertas()">
+          <span class="kpi-value">{{ adminService.alertasANS().length }}</span>
+          <span class="kpi-label">Alertas ANS</span>
+        </div>
+      </div>
+
+      <!-- Mapa central -->
+      <div class="card">
+        <h2>Ubicacion de Repartidores</h2>
+        <app-map-viewer [markers]="mapMarkers()" height="400px" />
+      </div>
+
+      <!-- Repartidores -->
+      <div class="card">
+        <h2>Repartidores del Piloto</h2>
+        <div class="drivers-list">
+          @for (conductor of adminService.conductoresActivos(); track conductor.conductor.id_conductor) {
+            <app-driver-marker [conductor]="conductor" />
+          }
+        </div>
+      </div>
+
+      <!-- Monitor ANS -->
+      <div class="card">
+        <app-sla-monitor [alertas]="adminService.alertasANS()" />
+      </div>
+    </div>
+  }
+</div>

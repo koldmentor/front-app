@@ -1,0 +1,327 @@
+<div class="landing">
+
+  <!-- ════════ TOAST ════════ -->
+  @if (comingSoonMsg(); as msg) {
+    <div class="toast animate-slide-up">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <span>{{ msg }} estara disponible proximamente</span>
+    </div>
+  }
+
+  <!-- ════════ HERO ════════ -->
+  <section class="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape--1"></div>
+      <div class="shape shape--2"></div>
+      <div class="shape shape--3"></div>
+    </div>
+
+    <div class="hero-inner">
+      <span class="hero-pill reveal reveal--up">Envios seguros en Colombia</span>
+      <h1 class="reveal reveal--up delay-1">Tus paquetes, <br/><strong>siempre a la vista</strong></h1>
+      <p class="hero-subtitle reveal reveal--up delay-2">Enviamos tu mercancia y te mostramos en tiempo real donde esta.
+         Sin incertidumbre, sin llamadas, con la tranquilidad de saber la hora exacta de entrega.</p>
+
+      <!-- Download App - Hero -->
+      @if (!pwa.isInstalled()) {
+        <div class="hero-download reveal reveal--up delay-2">
+          <button class="btn-download-hero" (click)="openInstallModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Descargar App
+          </button>
+        </div>
+      }
+
+      <!-- 3 Action Cards -->
+      <div class="action-cards">
+        <button class="action-card action-card--pickup reveal reveal--up delay-3" (click)="showComingSoon('Recogida de paquetes')">
+          <div class="ac-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <h3>Recogemos tu paquete</h3>
+          <p>Pasamos a tu puerta, recogemos y entregamos en destino</p>
+          <span class="ac-badge ac-badge--soon">Proximamente</span>
+        </button>
+
+        <a routerLink="/cliente/home" class="action-card action-card--track reveal reveal--scale delay-4">
+          <div class="ac-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <h3>Rastrear paquete</h3>
+          <p>Ve en tiempo real donde esta tu envio con mapa y ETA</p>
+          <span class="ac-badge ac-badge--active">Disponible</span>
+        </a>
+
+        <button class="action-card action-card--quote reveal reveal--up delay-5" (click)="showComingSoon('Cotizar envio')">
+          <div class="ac-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <h3>Cotizar envio</h3>
+          <p>Calcula el costo de tu envio antes de solicitarlo</p>
+          <span class="ac-badge ac-badge--soon">Proximamente</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SERVICIOS ════════ -->
+  <section class="services">
+    <div class="section-wrap">
+      <div class="section-head reveal reveal--up">
+        <span class="pill pill--blue">Nuestros servicios</span>
+        <h2>Todo lo que necesitas para enviar y recibir</h2>
+      </div>
+
+      <div class="services-grid">
+        <div class="svc-card reveal reveal--up delay-1">
+          <div class="svc-icon svc-icon--blue">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <h3>Envio de paquetes</h3>
+          <p>Recogemos en tu puerta y entregamos en destino. Cajas, sobres, documentos y mercancia general con cobertura urbana.</p>
+        </div>
+
+        <div class="svc-card reveal reveal--up delay-2">
+          <div class="svc-icon svc-icon--green">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <h3>Rastreo en tiempo real</h3>
+          <p>Sabras en todo momento donde esta tu paquete con mapa en vivo, ruta del repartidor y hora estimada de llegada.</p>
+        </div>
+
+        <div class="svc-card reveal reveal--up delay-3">
+          <div class="svc-icon svc-icon--purple">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Entrega segura</h3>
+          <p>Evidencia fotografica de cada entrega, confirmacion digital y notificacion instantanea cuando tu paquete llega.</p>
+        </div>
+
+        <div class="svc-card reveal reveal--up delay-1">
+          <div class="svc-icon svc-icon--orange">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3>ETA dinamico</h3>
+          <p>No mas "llega algun dia". Te damos una ventana horaria exacta que se actualiza segun el progreso real de la ruta.</p>
+        </div>
+
+        <div class="svc-card reveal reveal--up delay-2">
+          <div class="svc-icon svc-icon--cyan">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </div>
+          <h3>Notificaciones</h3>
+          <p>Alertas automaticas cuando tu paquete sale de bodega, esta cerca de tu direccion y cuando ha sido entregado.</p>
+        </div>
+
+        <div class="svc-card reveal reveal--up delay-3">
+          <div class="svc-icon svc-icon--red">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>Envios empresariales</h3>
+          <p>Soluciones B2B para empresas que necesitan despachar multiples pedidos con trazabilidad completa y ANS garantizado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ COMO FUNCIONA ════════ -->
+  <section class="how-it-works">
+    <div class="section-wrap">
+      <div class="section-head reveal reveal--up">
+        <span class="pill pill--green">Facil y rapido</span>
+        <h2>Como funciona</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal reveal--left">
+          <div class="step-number">1</div>
+          <div class="step-body">
+            <h3>Registra tu envio</h3>
+            <p>Ingresa los datos de tu paquete, direccion de origen y destino. Nosotros nos encargamos del resto.</p>
+          </div>
+        </div>
+        <div class="step-connector reveal reveal--fade"></div>
+        <div class="step reveal reveal--left delay-1">
+          <div class="step-number">2</div>
+          <div class="step-body">
+            <h3>Recogemos tu paquete</h3>
+            <p>Un repartidor asignado recoge tu mercancia y comienza la ruta optimizada hacia el destino.</p>
+          </div>
+        </div>
+        <div class="step-connector reveal reveal--fade"></div>
+        <div class="step reveal reveal--left delay-2">
+          <div class="step-number">3</div>
+          <div class="step-body">
+            <h3>Rastrea en vivo</h3>
+            <p>Sigue a tu paquete en el mapa en tiempo real. Recibe la hora estimada y notificaciones de cada etapa.</p>
+          </div>
+        </div>
+        <div class="step-connector reveal reveal--fade"></div>
+        <div class="step reveal reveal--left delay-3">
+          <div class="step-number">4</div>
+          <div class="step-body">
+            <h3>Entrega confirmada</h3>
+            <p>Recibe la confirmacion con foto y firma digital. Tu paquete llego de forma segura.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ POR QUE ELEGIRNOS ════════ -->
+  <section class="why-us">
+    <div class="section-wrap">
+      <div class="section-head section-head--light reveal reveal--up">
+        <span class="pill pill--white">Por que elegirnos</span>
+        <h2>La diferencia esta en la transparencia</h2>
+        <p>Otras empresas te dicen "tu paquete va en camino". Nosotros te mostramos exactamente donde esta.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card reveal reveal--scale delay-1">
+          <div class="why-number">40%</div>
+          <p>Menos entregas fallidas gracias a la ventana horaria precisa</p>
+        </div>
+        <div class="why-card reveal reveal--scale delay-2">
+          <div class="why-number">0</div>
+          <p>Llamadas de soporte preguntando "Donde esta mi paquete?"</p>
+        </div>
+        <div class="why-card reveal reveal--scale delay-3">
+          <div class="why-number">GPS</div>
+          <p>Actualizacion cada 30 segundos de la ubicacion del repartidor</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ CTA FINAL ════════ -->
+  <section class="final-cta">
+    <div class="section-wrap">
+      <div class="cta-box reveal reveal--scale">
+        <h2>Envia tu primer paquete con tranquilidad</h2>
+        <p>Registrate gratis y descubre lo que se siente saber exactamente cuando llega tu envio.</p>
+        <div class="cta-btns">
+          <a routerLink="/cliente/home" class="btn-cta">
+            Comenzar ahora
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          @if (!pwa.isInstalled()) {
+            <button class="btn-download" (click)="openInstallModal()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Descargar App
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ INSTALL MODAL ════════ -->
+  @if (showInstallModal()) {
+    <div class="install-overlay animate-fade-in" (click)="closeInstallModal()">
+      <div class="install-modal animate-slide-up" (click)="$event.stopPropagation()">
+        <button class="modal-close" (click)="closeInstallModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+
+        <div class="modal-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+
+        <h3 class="modal-title">Instalar Ruta de la Confianza</h3>
+        <p class="modal-desc">Accede mas rapido desde tu pantalla de inicio. Sin tiendas, sin descargas pesadas.</p>
+
+        <div class="modal-features">
+          <div class="modal-feature">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>Acceso instantaneo</span>
+          </div>
+          <div class="modal-feature">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span>Notificaciones push</span>
+          </div>
+          <div class="modal-feature">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Rastreo en tiempo real</span>
+          </div>
+        </div>
+
+        @if (installResult() === 'manual') {
+          <div class="modal-manual">
+            @if (pwa.platform() === 'ios') {
+              <p>En Safari toca <strong>Compartir</strong> y luego <strong>"Agregar a inicio"</strong></p>
+            } @else if (pwa.platform() === 'android') {
+              <p>En Chrome toca <strong>&#8942;</strong> y luego <strong>"Instalar app"</strong></p>
+            } @else {
+              <p>Busca el icono de instalacion en la <strong>barra de direcciones</strong> de tu navegador y haz clic en <strong>"Instalar"</strong></p>
+            }
+          </div>
+        } @else {
+          <button class="modal-install-btn" (click)="confirmInstall()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Instalar ahora
+          </button>
+        }
+
+        <p class="modal-hint">Ocupa menos de 1 MB en tu dispositivo</p>
+      </div>
+    </div>
+  }
+
+  <!-- ════════ FOOTER ════════ -->
+  <footer class="footer">
+    <div class="footer-wrap">
+      <div class="footer-left">
+        <span class="footer-brand">Ruta de la <strong>Confianza</strong></span>
+        <span class="footer-sub">Logistica de entrega en tiempo real</span>
+      </div>
+      <div class="footer-links">
+        <a routerLink="/cliente/home">Rastrear envio</a>
+        <a routerLink="/repartidor/login">Portal repartidor</a>
+        <a routerLink="/admin/login">Administracion</a>
+      </div>
+      <div class="footer-right">
+        <span>Universidad Nacional de Colombia</span>
+        <span>Diplomado - Equipo 1a UNAL</span>
+      </div>
+    </div>
+  </footer>
+</div>

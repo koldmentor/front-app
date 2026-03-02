@@ -1,0 +1,70 @@
+@use 'styles/variables' as *;
+
+.photo-capture {
+  margin: $spacing-3 0;
+}
+
+.capture-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-3;
+  padding: $spacing-8 $spacing-4;
+  border: 2px dashed $gray-300;
+  border-radius: $radius-2xl;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: $gray-50;
+
+  &:hover {
+    border-color: $primary;
+    background: $primary-lighter;
+    transform: scale(1.01);
+  }
+}
+
+.capture-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.capture-text {
+  font-size: $font-size-sm;
+  color: $gray-500;
+  font-weight: 600;
+}
+
+.photo-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-3;
+
+  img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: $radius-2xl;
+    border: 2px solid $gray-200;
+    box-shadow: $shadow-md;
+  }
+}
+
+.btn-remove {
+  padding: $spacing-2 $spacing-4;
+  background: transparent;
+  color: $gray-500;
+  border: 2px solid $gray-200;
+  border-radius: $radius-xl;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: $danger;
+    border-color: $danger;
+    background: $danger-light;
+  }
+}

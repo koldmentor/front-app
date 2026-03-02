@@ -1,0 +1,19 @@
+<div class="sla-monitor">
+  <h3>Alertas ANS</h3>
+  @if (alertas().length === 0) {
+    <div class="no-alerts">Sin alertas activas</div>
+  } @else {
+    <div class="alerts-list">
+      @for (alerta of alertas(); track alerta.id_pedido) {
+        <div class="alert-item">
+          <div class="alert-icon">!</div>
+          <div class="alert-info">
+            <span class="alert-pedido">Pedido #{{ alerta.id_pedido }}</span>
+            <span class="alert-client">{{ alerta.cliente_nombre }}</span>
+            <span class="alert-delay">Retraso: {{ alerta.horas_retraso }}h</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

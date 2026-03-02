@@ -1,0 +1,318 @@
+<!-- Animated background -->
+<div class="bg-shapes">
+  <div class="shape shape--1"></div>
+  <div class="shape shape--2"></div>
+  <div class="shape shape--3"></div>
+</div>
+
+<div class="page-container">
+  <div class="orders-page animate-fade-in">
+
+    <!-- Header -->
+    <div class="orders-header">
+      <h1>Hola, {{ userName() }}</h1>
+      <p class="orders-count">
+        @if (orders().length === 1) {
+          <strong>1</strong> pedido
+        } @else {
+          <strong>{{ orders().length }}</strong> pedidos
+        }
+      </p>
+    </div>
+
+    <!-- Filtros de estado -->
+    @if (orders().length > 0) {
+      <div class="filter-chips">
+        <button class="filter-chip" [class.active]="activeFilter() === 'todos'" (click)="setFilter('todos')">
+          Todos <span class="filter-count">{{ orders().length }}</span>
+        </button>
+        @for (f of availableFilters(); track f.key) {
+          <button class="filter-chip" [class.active]="activeFilter() === f.key" [attr.data-estado]="f.key" (click)="setFilter(f.key)">
+            {{ f.label }} <span class="filter-count">{{ f.count }}</span>
+          </button>
+        }
+      </div>
+    }
+
+    <!-- Mini cards horizontales -->
+    @if (filteredOrders().length > 0) {
+      <div class="mini-cards-scroll">
+        @for (pedido of filteredOrders(); track pedido.id_pedido) {
+          <div
+            class="mini-card"
+            [class.active]="selectedId() === pedido.id_pedido"
+            [attr.data-estado]="pedido.estado_actual"
+            (click)="selectOrder(pedido.id_pedido)"
+          >
+            <span class="mini-card-number">{{ formatPedidoId(pedido.id_pedido) }}</span>
+            <span class="mini-card-estado">{{ estadoLabel(pedido.estado_actual) }}</span>
+            <span class="mini-card-item">{{ itemsSummary(pedido.items) }}</span>
+          </div>
+        }
+      </div>
+
+      <!-- Tracking section del pedido seleccionado -->
+      @if (selectedPedido(); as pedido) {
+        <div class="tracking-section card">
+          <div class="pedido-header">
+            <div class="pedido-id-row">
+              <span class="pedido-label">Seguimiento</span>
+              <span class="pedido-number">{{ formatPedidoId(pedido.id_pedido) }}</span>
+            </div>
+            <span class="estado-badge" [attr.data-estado]="pedido.estado_actual">
+              {{ estadoLabel(pedido.estado_actual) }}
+            </span>
+          </div>
+
+          <app-delivery-status-bar [estado]="pedido.estado_actual" />
+
+          <!-- Novedad alert -->
+          @if (pedido.estado_actual === 'novedad' && pedido.novedad_descripcion) {
+            <div class="novedad-alert">
+              <div class="novedad-alert-header">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <span>Novedad reportada</span>
+              </div>
+              <p class="novedad-alert-desc">{{ pedido.novedad_descripcion }}</p>
+              @if (pedido.novedad_fecha) {
+                <span class="novedad-alert-fecha">{{ pedido.novedad_fecha | date: 'd MMM, h:mm a' }}</span>
+              }
+              @if (pedido.novedad_accion) {
+                <div class="novedad-accion">
+                  <span class="novedad-accion-label">Accion:</span>
+                  <span class="novedad-accion-tipo">{{ novedadLabels[pedido.novedad_accion].label }}</span>
+                  <p class="novedad-accion-desc">{{ novedadLabels[pedido.novedad_accion].descripcion }}</p>
+                </div>
+              }
+            </div>
+          }
+
+          <!-- ETA -->
+          @if (pedido.estado_actual === 'en_transito') {
+            <app-eta-display [horaDesde]="trackingService.etaDesde()" [horaHasta]="trackingService.etaHasta()" />
+          }
+
+          <!-- Mapa -->
+          @if (pedido.estado_actual === 'en_transito') {
+            <div class="map-fullwidth">
+              <app-map-viewer
+                [conductorPosition]="trackingService.conductorPosition()"
+                [destinoLat]="pedido.cliente_latitud ?? 0"
+                [destinoLng]="pedido.cliente_longitud ?? 0"
+                height="100%"
+              />
+            </div>
+          }
+
+          <!-- Detalle del pedido -->
+          <div class="card">
+            <h3>Detalle del pedido</h3>
+
+            <div class="detail-grid">
+              @if (pedido.bodega_direccion) {
+                <div class="detail-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                  </svg>
+                  <div>
+                    <span class="detail-label">Origen</span>
+                    <span class="detail-value">{{ pedido.bodega_direccion }}</span>
+                  </div>
+                </div>
+              }
+              <div class="detail-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <div>
+                  <span class="detail-label">Destino</span>
+                  <span class="detail-value">{{ pedido.cliente_direccion }}</span>
+                </div>
+              </div>
+              @if (pedido.conductor_nombre) {
+                <div class="detail-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                  <div>
+                    <span class="detail-label">Repartidor</span>
+                    <span class="detail-value">{{ pedido.conductor_nombre }}</span>
+                  </div>
+                </div>
+              } @else {
+                <div class="detail-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                  <div>
+                    <span class="detail-label">Repartidor</span>
+                    <span class="detail-value muted">Sin asignar</span>
+                  </div>
+                </div>
+              }
+              @if (conductorQueue(); as queue) {
+                <div class="detail-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="8" y1="6" x2="21" y2="6"/>
+                    <line x1="8" y1="12" x2="21" y2="12"/>
+                    <line x1="8" y1="18" x2="21" y2="18"/>
+                    <line x1="3" y1="6" x2="3.01" y2="6"/>
+                    <line x1="3" y1="12" x2="3.01" y2="12"/>
+                    <line x1="3" y1="18" x2="3.01" y2="18"/>
+                  </svg>
+                  <div>
+                    <span class="detail-label">Posicion en la cola</span>
+                    <span class="detail-value">{{ queue.posicionPedido }} de {{ queue.totalParadas }}</span>
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="3" width="15" height="13" rx="2" ry="2"/>
+                    <path d="M16 8h4l3 3v5a2 2 0 0 1-2 2h-1"/>
+                    <circle cx="5.5" cy="18.5" r="2.5"/>
+                    <circle cx="18.5" cy="18.5" r="2.5"/>
+                  </svg>
+                  <div>
+                    <span class="detail-label">Entrega en curso</span>
+                    <span class="detail-value">{{ queue.pedidoEnCurso }}</span>
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                  <div>
+                    <span class="detail-label">Tiempo estimado</span>
+                    <span class="detail-value">~{{ queue.etaMinutos }} min</span>
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                    <polyline points="17 6 23 6 23 12"/>
+                  </svg>
+                  <div>
+                    <span class="detail-label">Promedio por entrega</span>
+                    <span class="detail-value">~{{ queue.promedioMinutos }} min</span>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <div class="detail-divider"></div>
+
+            <h4>Items</h4>
+            <div class="items-list">
+              @for (item of pedido.items; track item.id_item) {
+                <div class="item-row">
+                  <span class="item-desc">{{ item.descripcion }}</span>
+                  <span class="item-qty">x{{ item.cantidad }}</span>
+                  <span class="item-weight">{{ item.peso }} kg</span>
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Ruta del repartidor -->
+          @if (conductorRoute().length > 0) {
+            <div class="card">
+              <h3>Ruta del repartidor</h3>
+              <div class="route-list">
+                @for (parada of conductorRoute(); track parada.orden) {
+                  <div class="route-item" [class.entregado]="parada.estado === 'entregado'"
+                       [class.en-camino]="parada.estado === 'en_camino'"
+                       [class.es-mi-pedido]="parada.esPedidoActual">
+                    <div class="route-orden">{{ parada.orden }}</div>
+                    <div class="route-info">
+                      <span class="route-guia">
+                        @if (parada.esPedidoActual) {
+                          {{ parada.guia }}
+                        } @else {
+                          {{ maskGuia(parada.guia) }}
+                        }
+                        @if (parada.esPedidoActual) {
+                          <span class="route-badge-tu">Tu pedido</span>
+                        }
+                      </span>
+                    </div>
+                    <div class="route-time">
+                      @if (parada.estado === 'entregado' && parada.horaEntrega) {
+                        <span class="route-entregado-time">{{ parada.horaEntrega | date: 'h:mm a' }}</span>
+                        <span class="route-estado-tag entregado">Entregado</span>
+                      } @else if (parada.estado === 'en_camino') {
+                        <span class="route-estimada">{{ parada.horaEstimada | date: 'h:mm a' }}</span>
+                        <span class="route-estado-tag en-camino">En camino</span>
+                      } @else {
+                        <span class="route-estimada">{{ parada.horaEstimada | date: 'h:mm a' }}</span>
+                        <span class="route-estado-tag pendiente">Pendiente</span>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- Historial de la ruta del repartidor -->
+          @if (routeEvents().length > 0) {
+            <div class="card">
+              <h3>Historial de la ruta</h3>
+              <div class="timeline">
+                @for (evento of routeEvents(); track evento.id) {
+                  <div class="timeline-item" [attr.data-tipo]="evento.tipo"
+                       [class.es-mi-pedido]="evento.esPedidoActual">
+                    <div class="timeline-dot" [attr.data-tipo]="evento.tipo"></div>
+                    <div class="timeline-content">
+                      <div class="timeline-header">
+                        <span class="timeline-time">{{ evento.fecha | date: 'h:mm a' }}</span>
+                        <span class="timeline-posicion">Parada {{ evento.posicionCola }}/{{ evento.totalParadas }}</span>
+                        @if (evento.esPedidoActual) {
+                          <span class="timeline-badge-tu">Tu pedido</span>
+                        } @else {
+                          <span class="timeline-guia">{{ maskGuia(evento.guia) }}</span>
+                        }
+                      </div>
+                      <span class="timeline-text">{{ evento.descripcion }}</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="card tracking-loading">
+          <app-loading-spinner />
+        </div>
+      }
+    } @else {
+      <div class="card empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+        </svg>
+        <p>Aun no tienes pedidos registrados.</p>
+      </div>
+    }
+
+  </div>
+</div>

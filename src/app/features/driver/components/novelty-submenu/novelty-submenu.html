@@ -1,0 +1,28 @@
+<div class="novelty-menu animate-slide-up">
+  <h3>Reportar Novedad</h3>
+  <p class="subtitle">Selecciona el motivo:</p>
+
+  <div class="razones">
+    @for (razon of razones; track razon.key) {
+      <button
+        class="razon-btn"
+        [class.selected]="selectedRazon() === razon.key"
+        (click)="selectRazon(razon.key)"
+      >
+        {{ razon.label }}
+      </button>
+    }
+  </div>
+
+  @if (selectedRazon()) {
+    <div class="form-group">
+      <label for="notas">Notas adicionales (opcional)</label>
+      <textarea id="notas" [(ngModel)]="notas" rows="3" placeholder="Describe la situacion..."></textarea>
+    </div>
+  }
+
+  <div class="actions">
+    <button class="btn-outline" (click)="onCancel()">Cancelar</button>
+    <button class="btn-danger" [disabled]="!selectedRazon()" (click)="onSubmit()">Confirmar Novedad</button>
+  </div>
+</div>

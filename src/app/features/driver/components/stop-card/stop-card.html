@@ -1,0 +1,29 @@
+<div
+  class="stop-card"
+  [class.completed]="parada().estado === 'entregado'"
+  [class.novelty]="parada().estado === 'novedad'"
+  [class.pending]="parada().estado === 'pendiente'"
+  (click)="onSelect()"
+>
+  <div class="stop-order">{{ parada().orden }}</div>
+  <div class="stop-info">
+    <span class="stop-name">{{ parada().cliente_nombre }}</span>
+    <span class="stop-address">{{ parada().direccion }}</span>
+    @if (parada().hora_programada) {
+      <span class="stop-time">{{ parada().hora_programada }}</span>
+    }
+  </div>
+  <div class="stop-status">
+    @switch (parada().estado) {
+      @case ('entregado') {
+        <span class="badge badge-success">Entregado</span>
+      }
+      @case ('novedad') {
+        <span class="badge badge-danger">Novedad</span>
+      }
+      @case ('pendiente') {
+        <span class="badge badge-pending">Pendiente</span>
+      }
+    }
+  </div>
+</div>

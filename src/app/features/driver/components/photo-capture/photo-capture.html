@@ -1,0 +1,14 @@
+<div class="photo-capture">
+  @if (previewUrl()) {
+    <div class="photo-preview">
+      <img [src]="previewUrl()" alt="Evidencia de entrega" />
+      <button class="btn-remove" (click)="removePhoto()">Cambiar foto</button>
+    </div>
+  } @else {
+    <label class="capture-area">
+      <span class="capture-icon">📷</span>
+      <span class="capture-text">Tomar foto de evidencia</span>
+      <input type="file" accept="image/*" capture="environment" (change)="onFileSelected($event)" hidden />
+    </label>
+  }
+</div>

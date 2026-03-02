@@ -1,0 +1,48 @@
+<div class="page-container">
+  @if (driverRouteService.isLoading()) {
+    <app-loading-spinner />
+  } @else {
+    <div class="route-content animate-fade-in">
+      <!-- Header de ruta -->
+      <div class="card route-header">
+        <div class="route-title">
+          <h1>Hoja de Ruta</h1>
+          <span class="route-date">{{ today }}</span>
+        </div>
+
+        <div class="route-stats">
+          <div class="stat">
+            <span class="stat-value">{{ driverRouteService.paradas().length }}</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">{{ driverRouteService.paradasPendientes().length }}</span>
+            <span class="stat-label">Pendientes</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">{{ driverRouteService.progreso() }}%</span>
+            <span class="stat-label">Progreso</span>
+          </div>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="driverRouteService.progreso()"></div>
+        </div>
+
+        @if (!driverRouteService.rutaActiva()) {
+          <button class="btn-success start-btn" (click)="startRoute()">Iniciar Ruta</button>
+        } @else {
+          <div class="route-active-badge">Ruta activa - GPS transmitiendo</div>
+        }
+      </div>
+
+      <!-- Lista de paradas -->
+      <div class="stops-list">
+        @for (parada of driverRouteService.paradas(); track parada.id) {
+          <app-stop-card [parada]="parada" (selected)="onStopSelect($event)" />
+        }
+      </div>
+    </div>
+  }
+</div>

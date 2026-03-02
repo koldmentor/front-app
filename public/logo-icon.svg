@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="check" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo redondeado -->
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+
+  <!-- Pin de ubicacion -->
+  <g transform="translate(64, 52)">
+    <path d="M0 -30C-16.569 -30 -30 -16.569 -30 0c0 20.5 30 50 30 50s30-29.5 30-50c0-16.569-13.431-30-30-30z"
+          fill="white" opacity="0.95"/>
+    <circle cx="0" cy="-1" r="13" fill="url(#bg)" opacity="0.15"/>
+    <!-- Check -->
+    <path d="M-7 0L-2 5L8 -5" stroke="url(#check)" stroke-width="4.5"
+          stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- Puntos de ruta -->
+  <circle cx="32" cy="108" r="4" fill="white" opacity="0.5"/>
+  <circle cx="64" cy="108" r="4" fill="white" opacity="0.7"/>
+  <circle cx="96" cy="108" r="4" fill="white" opacity="0.5"/>
+  <line x1="36" y1="108" x2="60" y2="108" stroke="white" stroke-width="2" stroke-dasharray="4 3" opacity="0.4"/>
+  <line x1="68" y1="108" x2="92" y2="108" stroke="white" stroke-width="2" stroke-dasharray="4 3" opacity="0.4"/>
+</svg>

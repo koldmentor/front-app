@@ -1,0 +1,57 @@
+<div class="page-container">
+  @if (parada(); as p) {
+    <div class="delivery-content animate-fade-in">
+      <!-- Info de la parada -->
+      <div class="card">
+        <button class="btn-back" (click)="goBack()">&larr; Volver a la ruta</button>
+        <h2>Entrega #{{ p.orden }}</h2>
+        <div class="parada-info">
+          <p class="name">{{ p.cliente_nombre }}</p>
+          <p class="address">{{ p.direccion }}</p>
+          @if (p.hora_programada) {
+            <p class="time">Hora programada: {{ p.hora_programada }}</p>
+          }
+        </div>
+      </div>
+
+      @if (!showNoveltyMenu()) {
+        <!-- Seccion de entrega exitosa -->
+        <div class="card">
+          <h3>Registrar Entrega</h3>
+
+          <!-- Captura de foto -->
+          <app-photo-capture (photoCaptured)="onPhotoCaptured($event)" />
+
+          <!-- Botones de accion -->
+          <div class="actions">
+            <button
+              class="btn-success"
+              [disabled]="!capturedPhoto() || isSubmitting()"
+              (click)="markDelivered()"
+            >
+              @if (isSubmitting()) {
+                Registrando...
+              } @else {
+                Marcar como Entregado
+              }
+            </button>
+
+            <button class="btn-danger" (click)="showNovelty()" [disabled]="isSubmitting()">
+              Reportar Novedad
+            </button>
+          </div>
+        </div>
+      } @else {
+        <!-- Menu de novedades -->
+        <div class="card">
+          <app-novelty-submenu (submitted)="onNoveltySubmitted($event)" (cancelled)="onNoveltyCancelled()" />
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="card">
+      <p>Parada no encontrada.</p>
+      <button class="btn-primary" (click)="goBack()">Volver a la ruta</button>
+    </div>
+  }
+</div>

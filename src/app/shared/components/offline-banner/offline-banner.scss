@@ -1,0 +1,24 @@
+@use 'styles/variables' as *;
+
+.offline-banner {
+  background: linear-gradient(135deg, $warning 0%, $warning-dark 100%);
+  color: white;
+  text-align: center;
+  padding: $spacing-2 $spacing-4;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+  animation: slideUp 0.3s ease-out;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+}

@@ -1,0 +1,13 @@
+<div class="driver-card">
+  <div class="driver-avatar">{{ conductor().conductor.nombre[0] }}</div>
+  <div class="driver-info">
+    <span class="driver-name">{{ conductor().conductor.nombre }} {{ conductor().conductor.apellido }}</span>
+    <span class="driver-status" [class.en-ruta]="conductor().conductor.estado === 'en_ruta'">
+      {{ conductor().conductor.estado === 'en_ruta' ? 'En Ruta' : 'Disponible' }}
+    </span>
+  </div>
+  <div class="driver-stats">
+    <span class="stat-completed">{{ conductor().paradasCompletadas }} completadas</span>
+    <span class="stat-pending">{{ conductor().paradasPendientes }} pendientes</span>
+  </div>
+</div>

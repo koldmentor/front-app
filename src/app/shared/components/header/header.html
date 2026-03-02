@@ -1,0 +1,45 @@
+<header class="header">
+  <div class="header-content">
+    <a routerLink="/" class="logo">
+      <div class="logo-icon-wrapper">
+        <svg width="28" height="28" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hdr-check" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#10b981"/>
+              <stop offset="100%" stop-color="#34d399"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(64, 48)">
+            <path d="M0 -28C-15.5 -28 -28 -15.5 -28 0c0 19 28 46 28 46s28-27 28-46c0-15.5-12.5-28-28-28z" fill="white" opacity="0.95"/>
+            <path d="M-7 0L-2 5L8 -5" stroke="url(#hdr-check)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </g>
+          <circle cx="32" cy="108" r="4" fill="white" opacity="0.5"/>
+          <circle cx="64" cy="108" r="4" fill="white" opacity="0.7"/>
+          <circle cx="96" cy="108" r="4" fill="white" opacity="0.5"/>
+          <line x1="36" y1="108" x2="60" y2="108" stroke="white" stroke-width="2" stroke-dasharray="4 3" opacity="0.4"/>
+          <line x1="68" y1="108" x2="92" y2="108" stroke="white" stroke-width="2" stroke-dasharray="4 3" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">Ruta de la <strong>Confianza</strong></span>
+        <span class="logo-sub">Logistica en tiempo real</span>
+      </div>
+    </a>
+
+    @if (authService.isAuthenticated()) {
+      <div class="header-right">
+        <div class="user-chip">
+          <div class="user-avatar">{{ authService.userName()?.charAt(0) ?? 'U' }}</div>
+          <span class="user-name">{{ authService.userName() }}</span>
+        </div>
+        <button class="btn-logout" (click)="logout()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    }
+  </div>
+</header>

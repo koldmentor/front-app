@@ -1,0 +1,734 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+:host {
+  display: block;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+// ─── Animated background ───
+.bg-shapes { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
+.shape {
+  position: absolute; border-radius: 50%; opacity: 0.06;
+  &--1 { width: 600px; height: 600px; background: $primary; top: -200px; right: -150px; animation: float-slow 20s ease-in-out infinite; }
+  &--2 { width: 400px; height: 400px; background: $accent; bottom: -100px; left: -100px; animation: float-slow 25s ease-in-out infinite reverse; }
+  &--3 { width: 250px; height: 250px; background: $secondary; top: 50%; left: 50%; transform: translate(-50%, -50%); animation: float-pulse 15s ease-in-out infinite; }
+}
+
+@keyframes float-slow { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(30px, -20px); } }
+@keyframes float-pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.15); } }
+
+.page-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: $spacing-4;
+
+  @include desktop {
+    max-width: 1000px;
+    padding: $spacing-6 $spacing-8;
+  }
+
+  @include mobile {
+    padding: $spacing-3;
+  }
+}
+
+.orders-page {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+
+  @include desktop {
+    gap: $spacing-5;
+  }
+}
+
+// ─── Header ───
+.orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-3 0;
+
+  h1 {
+    font-size: $font-size-lg;
+    font-weight: 700;
+    color: $gray-800;
+    margin-bottom: 2px;
+
+    @include desktop {
+      font-size: $font-size-xl;
+    }
+  }
+
+  .orders-count {
+    font-size: $font-size-xs;
+    color: $gray-500;
+
+    strong {
+      color: $primary;
+      font-weight: 700;
+    }
+  }
+}
+
+// ─── Filter chips ───
+.filter-chips {
+  display: flex;
+  gap: $spacing-2;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-1;
+  padding: 6px 14px;
+  border: 1.5px solid $gray-200;
+  border-radius: $radius-full;
+  background: rgba(white, 0.7);
+  font-size: $font-size-xs;
+  font-weight: 600;
+  color: $gray-500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover { border-color: $gray-300; background: white; }
+  &.active { background: $gray-900; border-color: $gray-900; color: white; }
+
+  &[data-estado='en_transito'].active { background: $primary; border-color: $primary; }
+  &[data-estado='pendiente'].active { background: $warning; border-color: $warning; }
+  &[data-estado='entregado'].active { background: $success; border-color: $success; }
+  &[data-estado='novedad'].active { background: $danger; border-color: $danger; }
+  &[data-estado='en_bodega'].active { background: $info; border-color: $info; }
+}
+
+.filter-count {
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.1);
+  padding: 1px 6px;
+  border-radius: $radius-full;
+  min-width: 18px;
+  text-align: center;
+
+  .active & {
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
+
+// ─── Mini cards horizontales ───
+.mini-cards-scroll {
+  display: flex;
+  gap: $spacing-3;
+  overflow-x: auto;
+  padding: $spacing-1 0 $spacing-3;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: thin;
+  scrollbar-color: $gray-200 transparent;
+}
+
+.mini-card {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: $spacing-3 $spacing-4;
+  min-width: 120px;
+  background: white;
+  border: 2px solid $gray-200;
+  border-radius: $radius-xl;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  scroll-snap-align: start;
+
+  @include desktop {
+    min-width: 140px;
+    padding: $spacing-4 $spacing-5;
+  }
+
+  @include mobile {
+    min-width: 105px;
+    padding: $spacing-2 $spacing-3;
+  }
+
+  &:hover {
+    border-color: $gray-300;
+    box-shadow: $shadow-md;
+  }
+
+  &.active {
+    border-color: $primary;
+    background: $primary-lighter;
+    box-shadow: 0 2px 12px rgba($primary, 0.15);
+  }
+
+  &[data-estado='pendiente'].active { border-color: $warning; background: $warning-light; }
+  &[data-estado='entregado'].active { border-color: $success; background: $success-light; }
+  &[data-estado='novedad'].active { border-color: $danger; background: $danger-light; }
+  &[data-estado='en_bodega'].active { border-color: #0e7490; background: $info-light; }
+}
+
+.mini-card-number {
+  font-size: $font-size-xs;
+  font-weight: 800;
+  color: $gray-800;
+  font-family: monospace;
+  letter-spacing: 0.02em;
+}
+
+.mini-card-estado {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $gray-500;
+
+  .active & {
+    color: $gray-700;
+  }
+}
+
+.mini-card-item {
+  font-size: $font-size-xs;
+  color: $gray-400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+
+// ─── Tracking section ───
+.tracking-section {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.pedido-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pedido-id-row {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-2;
+}
+
+.pedido-label {
+  font-size: $font-size-xs;
+  font-weight: 600;
+  color: $gray-400;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pedido-number {
+  font-size: $font-size-base;
+  font-weight: 800;
+  color: $gray-900;
+  letter-spacing: -0.02em;
+
+  @include desktop {
+    font-size: $font-size-lg;
+  }
+}
+
+.estado-badge {
+  padding: $spacing-1 $spacing-3;
+  border-radius: $radius-full;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+
+  &[data-estado='pendiente'] { background: $warning-light; color: $warning-dark; }
+  &[data-estado='en_bodega'] { background: $info-light; color: #0e7490; }
+  &[data-estado='en_transito'] { background: rgba($primary, 0.1); color: $primary; animation: pulse 2s infinite; }
+  &[data-estado='entregado'] { background: $success-light; color: $success-dark; }
+  &[data-estado='novedad'] { background: $danger-light; color: $danger-dark; }
+}
+
+// ─── Novedad alert ───
+.novedad-alert {
+  background: $danger-light;
+  border: 1px solid rgba($danger, 0.2);
+  border-radius: $radius-xl;
+  padding: $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.novedad-alert-header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  color: $danger-dark;
+  font-weight: 700;
+  font-size: $font-size-sm;
+  svg { color: $danger; }
+}
+
+.novedad-alert-desc {
+  font-size: $font-size-sm;
+  color: $gray-700;
+  line-height: 1.5;
+}
+
+.novedad-alert-fecha {
+  font-size: $font-size-xs;
+  color: $gray-400;
+  font-weight: 600;
+}
+
+.novedad-accion {
+  margin-top: $spacing-2;
+  padding: $spacing-3;
+  background: rgba(white, 0.6);
+  border-radius: $radius-lg;
+}
+
+.novedad-accion-label {
+  font-size: $font-size-xs;
+  font-weight: 600;
+  color: $gray-400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.novedad-accion-tipo {
+  font-size: $font-size-sm;
+  font-weight: 700;
+  color: $danger-dark;
+  margin-left: $spacing-1;
+}
+
+.novedad-accion-desc {
+  font-size: $font-size-xs;
+  color: $gray-500;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+// ─── Mapa fullwidth (edge-to-edge dentro de .card) ───
+.map-fullwidth {
+  height: calc(90vh - 50px);
+  min-height: 550px;
+  max-height: 950px;
+  overflow: hidden;
+  margin-left: -$spacing-6;
+  margin-right: -$spacing-6;
+  margin-top: -80px;
+  border-radius: 0;
+
+  @include mobile {
+    height: 100vh;
+    max-height: none;
+  }
+
+  ::ng-deep app-map-viewer {
+    display: block;
+    height: 100%;
+  }
+
+  ::ng-deep .map-wrapper {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    height: 100% !important;
+  }
+
+  ::ng-deep .map-container {
+    height: 100%;
+    min-height: 100%;
+  }
+}
+
+// ─── Detail grid ───
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-3;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+
+  @include desktop {
+    gap: $spacing-4;
+  }
+}
+
+.detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-2;
+
+  svg {
+    color: $gray-400;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+.detail-label {
+  font-size: $font-size-xs;
+  font-weight: 600;
+  color: $gray-400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.detail-value {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $gray-800;
+
+  &.muted {
+    color: $gray-400;
+    font-style: italic;
+    font-weight: 500;
+  }
+}
+
+.detail-divider {
+  height: 1px;
+  background: $gray-100;
+  margin: $spacing-2 0;
+}
+
+h4 {
+  font-size: $font-size-sm;
+  font-weight: 700;
+  color: $gray-700;
+  margin-bottom: $spacing-2;
+}
+
+// ─── Ruta del conductor ───
+.route-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 280px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: $gray-200 transparent;
+
+  @include desktop {
+    max-height: 400px;
+  }
+}
+
+.route-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  padding: $spacing-2 $spacing-3;
+  border-radius: $radius-lg;
+  &.entregado { opacity: 0.6; }
+  &.en-camino { background: rgba($primary, 0.05); border-left: 3px solid $primary; }
+  &.es-mi-pedido { background: rgba($primary, 0.08); font-weight: 600; }
+}
+
+.route-orden {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-xs;
+  font-weight: 700;
+  background: $gray-100;
+  color: $gray-500;
+  flex-shrink: 0;
+
+  .entregado & {
+    background: $success-light;
+    color: $success-dark;
+  }
+
+  .en-camino & {
+    background: $gradient-primary;
+    color: white;
+    animation: pulse 2s infinite;
+  }
+
+  .es-mi-pedido & {
+    background: $primary;
+    color: white;
+  }
+}
+
+.route-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.route-cliente {
+  font-size: $font-size-sm;
+  color: $gray-700;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.route-badge-tu {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: $primary;
+  color: white;
+  padding: 1px 6px;
+  border-radius: $radius-full;
+}
+
+.route-direccion {
+  font-size: $font-size-xs;
+  color: $gray-400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.route-time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.route-entregado-time {
+  font-size: $font-size-xs;
+  color: $success-dark;
+  font-weight: 600;
+}
+
+.route-estimada {
+  font-size: $font-size-xs;
+  color: $gray-400;
+  font-weight: 500;
+}
+
+.route-estado-tag {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 1px 6px;
+  border-radius: $radius-full;
+
+  &.entregado {
+    background: $success-light;
+    color: $success-dark;
+  }
+
+  &.en-camino {
+    background: rgba($primary, 0.1);
+    color: $primary;
+  }
+
+  &.pendiente {
+    background: $gray-100;
+    color: $gray-400;
+  }
+}
+
+// ─── Items & detail ───
+h3 {
+  font-size: $font-size-base;
+  font-weight: 700;
+  color: $gray-800;
+  margin-bottom: $spacing-3;
+  letter-spacing: -0.01em;
+}
+
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-1;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  padding: $spacing-3;
+  &:not(:last-child) { border-bottom: 1px solid $gray-100; }
+}
+
+.item-desc {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $gray-700;
+  font-weight: 500;
+}
+
+.item-qty {
+  font-size: $font-size-xs;
+  color: $primary;
+  font-weight: 600;
+  background: $primary-light;
+  padding: 2px $spacing-2;
+  border-radius: $radius-full;
+}
+
+.item-weight {
+  font-size: $font-size-xs;
+  color: $gray-400;
+  font-weight: 500;
+}
+
+// ─── Timeline / Historial ───
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  padding-left: $spacing-4;
+  border-left: 2px solid $gray-200;
+  max-height: 400px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: $gray-200 transparent;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-3;
+  position: relative;
+  animation: fadeIn 0.3s ease-out;
+  padding: $spacing-2 0;
+
+  &.es-mi-pedido {
+    background: rgba($primary, 0.04);
+    border-radius: $radius-lg;
+    padding: $spacing-2 $spacing-3;
+    margin-left: -$spacing-2;
+  }
+}
+
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: $gray-300;
+  position: absolute;
+  left: calc(-#{$spacing-4} - 7px);
+  top: 10px;
+  box-shadow: 0 0 0 3px rgba($gray-200, 0.5);
+
+  &[data-tipo='entrega_exitosa'] { background: $success; box-shadow: 0 0 0 3px rgba($success, 0.15); }
+  &[data-tipo='novedad'] { background: $danger; box-shadow: 0 0 0 3px rgba($danger, 0.15); }
+  &[data-tipo='en_camino'] { background: $primary; box-shadow: 0 0 0 3px rgba($primary, 0.15); animation: pulse 2s infinite; }
+  &[data-tipo='inicio_ruta'] { background: $info; box-shadow: 0 0 0 3px rgba($info, 0.15); }
+}
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.timeline-header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  flex-wrap: wrap;
+}
+
+.timeline-time {
+  font-size: $font-size-xs;
+  color: $gray-400;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.timeline-posicion {
+  font-size: 10px;
+  font-weight: 600;
+  color: $gray-400;
+  background: $gray-100;
+  padding: 1px 6px;
+  border-radius: $radius-full;
+}
+
+.timeline-badge-tu {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: $primary;
+  color: white;
+  padding: 1px 6px;
+  border-radius: $radius-full;
+}
+
+.timeline-guia {
+  font-size: 10px;
+  font-weight: 600;
+  color: $gray-400;
+  font-family: monospace;
+}
+
+.timeline-text {
+  font-size: $font-size-sm;
+  color: $gray-700;
+
+  [data-tipo='novedad'] & {
+    color: $danger-dark;
+    font-weight: 500;
+  }
+
+  [data-tipo='entrega_exitosa'] & {
+    color: $success-dark;
+  }
+}
+
+// ─── Loading state ───
+.tracking-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-8;
+}
+
+// ─── Empty state ───
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-3;
+  padding: $spacing-8;
+  text-align: center;
+  color: $gray-400;
+
+  p {
+    font-size: $font-size-sm;
+    color: $gray-500;
+  }
+}
